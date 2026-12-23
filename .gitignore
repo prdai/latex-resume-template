@@ -1,2 +1,32 @@
-
 /.history
+
+# Personal CV / resume files (keep template.tex and template.pdf tracked)
+cv.tex
+cv.*.tex
+cv-*.tex
+cv.pdf
+cv.*.pdf
+cv-*.pdf
+resume.tex
+resume.*.tex
+resume-*.tex
+resume.pdf
+resume.*.pdf
+resume-*.pdf
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
