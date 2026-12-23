@@ -29,32 +29,37 @@
 \setlength{\parindent}{0pt}
 \pagestyle{empty}
 
-% Optional custom bar from the reference CV
+% Optional custom bar command
 \newcommand{\custombar}[1]{%
-    \textcolor{black!30}{\rule{#1\textwidth}{8pt}}%
+  \textcolor{black!30}{\rule{#1\textwidth}{8pt}}%
 }
 
 \begin{document}
 
 % Header
-\noindent
-
 \begin{center}
 {\LARGE \textbf{[Your Full Name]}} \\
 \href{mailto:[email@example.com]}{[email@example.com]} $\vert$
 \href{https://www.linkedin.com/in/[linkedin-id]/}{linkedin.com/in/[linkedin-id]} $\vert$
 \href{https://github.com/[github-id]}{github.com/[github-id]} $\vert$
-\href{https://[your-blog-or-website]}{[your-blog-or-website]} $\vert$
-\href{tel:[your-phone-number]}{[Your Phone Number]}
+\href{https://[your-website]}{[your-website]} $\vert$
+\href{tel:[phone-number]}{[Phone Number]}
 \end{center}
 
 \section*{Experience}
 
+\textbf{[Job Title], [Company Name]} \hfill Since [Start Date] \\
+- [Key achievement or system built with stack and measurable impact]. \\
+- [Technical contribution, ownership, or reliability/performance outcome]. \\
+- [Architecture, deployment, or delivery detail].
+
+\smallskip
 \textbf{[Job Title], [Company Name]} \hfill [Start Date] -- [End Date] \\
 - [Key achievement or responsibility with stack, systems, or measurable impact]. \\
 - [Technical contribution, ownership, or outcome]. \\
-- [Architecture, tooling, or delivery detail]. \\
+- [Architecture, tooling, or delivery detail].
 
+\smallskip
 \textbf{[Job Title], [Company Name]} \hfill [Start Date] -- [End Date] \\
 - [Key achievement or responsibility with stack, systems, or measurable impact]. \\
 - [Technical contribution, ownership, or outcome]. \\
@@ -62,87 +67,109 @@
 
 \section*{Education}
 
-\textbf{[University / Institute Name]} \\
+\textbf{[University Name]} (via [Partner / Affiliated Institute]) \\
 {[Degree, Program, or Major]} \hfill {[Start Date] -- [End Date]} \\
-• [Foundation / pathway / distinction / specialization] \hfill {[Start Date] -- [End Date]}
+\textbullet\ [Foundation / pathway / distinction / specialization] \hfill {[Start Date] -- [End Date]}
 
-\textbf{[University / Institute Name]} \\
-{[Degree, Program, or Major]} \hfill {[Start Date] -- [End Date]}
+\smallskip
+\textbf{[University Name]} (via [Partner / Affiliated Institute]) \\
+{[Degree, Program, or Major]} -- [Honors / Classification] \hfill {[Start Date] -- [End Date]}
 
-\textbf{[University / Institute Name]} \\
-• [Diploma / certification / relevant academic milestone] \hfill {[Start Date] -- [End Date]}
+\smallskip
+\textbf{[Institute Name]} \\
+\textbullet\ [Diploma / certification / relevant academic milestone] \hfill {[Start Date] -- [End Date]}
 
 \section*{Projects \hfill \footnotesize \href{https://www.linkedin.com/in/[linkedin-id]/details/projects/}{View All Projects}}
 
-\textbf{[Project Name]} \href{https://github.com/[github-id]/[project-repo]}{GitHub Link} \hfill [Start Date] -- [End Date] \\
-- [What the project is and why it exists]. \\
-- [Core technical implementation, architecture, or model/system details]. \\
-- [Impact, ownership, deployment, scale, or result].
+\textbf{[Project Name] -- [Group Project]}
+\href{https://github.com/[github-id]/[project-repo]}{GitHub Link}
+\hfill [Start Date] -- [End Date] \\
+- [Your role across architecture, backend systems, or infrastructure].
 
-\textbf{[Project Name]} \href{https://github.com/[github-id]/[project-repo]}{GitHub Link} \hfill [Start Date] -- [End Date] \\
+\smallskip
+\textbf{[Project Name]}
+\href{https://github.com/[github-id]/[project-repo]}{GitHub Link}
+\textbar\
+\href{https://[article-or-demo-link]}{Technical Article}
+\hfill [Date] \\
 - [What the project is and why it exists]. \\
-- [Core technical implementation, architecture, or model/system details].
+- [Core technical implementation, architecture, or protocol details]. \\
+- [Verification, deployment, scale, or measurable result].
 
-\textbf{[Project Name]} \href{https://github.com/[github-id]/[project-repo]}{GitHub Link} \hfill [Start Date] -- [End Date] \\
-- [What the project is and why it exists]. \\
-- [Core technical implementation, architecture, or model/system details].
+\smallskip
+\textbf{[Project Name]}
+\href{https://github.com/[github-id]/[project-repo]}{GitHub Link}
+\hfill [Start Date] -- [End Date] \\
+- [What the project is and the problem it solves]. \\
+- [Core technical implementation, tooling, or integration details].
 
 \section*{Certifications \hfill \footnotesize \href{https://www.linkedin.com/in/[linkedin-id]/details/certifications/}{View All Certifications}}
 
 \textbf{[Certification Name]} \hfill [Date] \\
-\textbf{[Certification Name]} \hfill [Date Range] \\
-\textbf{[Certification Name]} \href{[credential-link]}{Link} \hfill [Date] \\
+\textbf{[Certification Name]} \hfill [Date] \\
 \textbf{[Certification Name]} \href{[credential-link]}{Link} \hfill [Date]
 
 \section*{Honors and Awards \hfill \footnotesize \href{https://www.linkedin.com/in/[linkedin-id]/details/honors/}{View All Honors and Awards}}
 
-\textbf{[Award Name]} \hfill [Date] \\
-- [Award context, issuer, or ranking significance]. \\
+\textbf{[Award Name] -- [Conference / Event]} \hfill [Date] \\
+\textbf{[Placement] -- [Track / Category] \textbar\ [Overall Ranking], [Event Name]} \href{https://github.com/[github-id]/[repo]}{GitHub} \hfill [Date] \\
+\textbf{[Competition / Award Name] -- [Ranking or Percentile]} \hfill [Date] \\
+- [Short context on issuer, scope, or team size].
 
-\textbf{[Award Name]} \hfill [Date] \\
-- [Award context, issuer, or ranking significance]. \\
+\smallskip
+\textbf{[Award Name] ([Issuing Organization])} \hfill [Date] \\
+- [Short context on what won and scale of competition].
 
-\textbf{[Award Name]} \hfill [Date] \\
-- [Award context, issuer, or ranking significance].
-
-\section*{Publications \hfill \footnotesize}
+\section*{Publications}
 
 \hangpara{1em}{1}
 [Author Surname], [Initials]., [Author Surname], [Initials]., \& [Author Surname], [Initials]. ([Year]).
-\textit{[Paper / Manuscript / Article Title]}.
-{[Conference / Journal / Working paper / Status note].}
+\textit{[Paper / Preprint Title]}. \\
+{[Preprint ID / Conference / Journal]}.
+\href{[paper-link]}{Paper}
+\textbar\
+\href{https://github.com/[github-id]/[paper-repo]}{GitHub}
 
-\vspace{0.5em}
+\medskip
+
 \hangpara{1em}{1}
-[Author Surname], [Initials]. ([Year]).
-\textit{[Paper / Manuscript / Article Title]}.
-{[Conference / Journal / Working paper / Status note].}
+[Author Surname], [Initials]., with [Co-author Name], [Co-author Name], and [Co-author Name] ([Year]). \\
+\textit{[Manuscript Title]}. \\
+Submitted for review to [Conference / Journal Name] ([Year]).
+\textbar\
+\href{https://github.com/[github-id]/[paper-repo]}{GitHub}
 
 \section*{Volunteer \hfill \footnotesize \href{https://www.linkedin.com/in/[linkedin-id]/details/volunteering-experiences/}{View All Volunteer}}
 
-\textbf{[Role / Position]} \hfill [Start Date] -- [End Date] \\
-\textit{[Organization Name]} \\
-- [Contribution, responsibility, or focus area]. \\
-- [Impact, technical/non-technical outcome, or scope]. \\
+\textbf{[Role / Position]} \hfill [Start Date] -- Present \\
+\textit{[Organization / Collaboration Name] ([Remote / Location])} \\
+- [Contribution, responsibility, or research/engineering focus]. \\
+- [Technical implementation, evaluation, or deliverable]. \\
+- [Shared tooling, methodology, or measurable outcome].
 
+\smallskip
 \textbf{[Role / Position]} \href{[organization-link]}{Link} \hfill [Start Date] -- [End Date] \\
 \textit{[Organization Name]} \\
 - [Contribution, responsibility, or focus area]. \\
-- [Impact, technical/non-technical outcome, or scope]. \\
-
-\textbf{[Role / Position]} \href{[profile-or-org-link]}{Profile Link} \hfill [Start Date] -- [End Date] \\
-\textit{[Organization Name]} \\
-- [Contribution, responsibility, or focus area]. \\
-- [Impact, technical/non-technical outcome, or scope].
+- [Impact, technical or community outcome, or scope].
 
 \section*{Referees}
 
-\textbf{[Referee Name]} \\
-{[Title / Position] @ [Organization]} \\
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{[Referee Name]} \\[2pt]
+{[Title / Role]}, [Department], \\
+{[University / Organization, Location]}. \\[4pt]
 Email: \href{mailto:[email@example.com]}{[email@example.com]} \\
-
-\textbf{[Referee Name]} \\
-{[Title / Position] @ [Organization]} \\
-Email: \href{mailto:[email@example.com]}{[email@example.com]}
+Telephone: [Telephone Number] \\
+Mobile: [Mobile Number]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{[Referee Name]} \\[2pt]
+{[Title / Position] @ [Organization]} \\[4pt]
+Email: \href{mailto:[email@example.com]}{[email@example.com]} \\
+Mobile: [Mobile Number]
+\end{minipage}
 
 \end{document}
