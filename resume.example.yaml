@@ -1,0 +1,189 @@
+# Copy this file to resume.yaml (gitignored) and replace with your own details.
+# Run `uv run build.py` to generate resume.tex and resume.pdf.
+# Omit any section or leave its items empty to exclude it from the output.
+
+header:
+  name: "[Your Full Name]"
+  links:
+    - label: "[email@example.com]"
+      url: "mailto:[email@example.com]"
+    - label: "linkedin.com/in/[linkedin-id]"
+      url: "https://www.linkedin.com/in/[linkedin-id]/"
+    - label: "github.com/[github-id]"
+      url: "https://github.com/[github-id]"
+    - label: "[your-website]"
+      url: "https://[your-website]"
+    - label: "[Phone Number]"
+      url: "tel:[phone-number]"
+
+# Optional: override the default section order.
+# section_order:
+#   - experience
+#   - education
+#   - projects
+#   - certifications
+#   - honors_and_awards
+#   - publications
+#   - volunteer
+#   - referees
+
+experience:
+  - role: "[Job Title]"
+    company: "[Company Name]"
+    dates: "Since [Start Date]"
+    bullets:
+      - "[Key achievement or system built with stack and measurable impact]."
+      - "[Technical contribution, ownership, or reliability/performance outcome]."
+      - "[Architecture, deployment, or delivery detail]."
+  - role: "[Job Title]"
+    company: "[Company Name]"
+    dates: "[Start Date] -- [End Date]"
+    bullets:
+      - "[Key achievement or responsibility with stack, systems, or measurable impact]."
+      - "[Technical contribution, ownership, or outcome]."
+      - "[Architecture, tooling, or delivery detail]."
+  - role: "[Job Title]"
+    company: "[Company Name]"
+    dates: "[Start Date] -- [End Date]"
+    bullets:
+      - "[Key achievement or responsibility with stack, systems, or measurable impact]."
+      - "[Technical contribution, ownership, or outcome]."
+      - "[Architecture, tooling, or delivery detail]."
+
+education:
+  - institution: "[University Name]"
+    affiliation: "via [Partner / Affiliated Institute]"
+    degree: "[Degree, Program, or Major]"
+    dates: "[Start Date] -- [End Date]"
+    details:
+      - text: "[Foundation / pathway / distinction / specialization]"
+        dates: "[Start Date] -- [End Date]"
+  - institution: "[University Name]"
+    affiliation: "via [Partner / Affiliated Institute]"
+    degree: "[Degree, Program, or Major]"
+    honors: "[Honors / Classification]"
+    dates: "[Start Date] -- [End Date]"
+  - institution: "[Institute Name]"
+    details:
+      - text: "[Diploma / certification / relevant academic milestone]"
+        dates: "[Start Date] -- [End Date]"
+
+projects:
+  link:
+    label: "View All Projects"
+    url: "https://www.linkedin.com/in/[linkedin-id]/details/projects/"
+  items:
+    - name: "[Project Name] -- [Group Project]"
+      links:
+        - label: "GitHub Link"
+          url: "https://github.com/[github-id]/[project-repo]"
+      dates: "[Start Date] -- [End Date]"
+      bullets:
+        - "[Your role across architecture, backend systems, or infrastructure]."
+    - name: "[Project Name]"
+      links:
+        - label: "GitHub Link"
+          url: "https://github.com/[github-id]/[project-repo]"
+        - label: "Technical Article"
+          url: "https://[article-or-demo-link]"
+      dates: "[Date]"
+      bullets:
+        - "[What the project is and why it exists]."
+        - "[Core technical implementation, architecture, or protocol details]."
+        - "[Verification, deployment, scale, or measurable result]."
+    - name: "[Project Name]"
+      links:
+        - label: "GitHub Link"
+          url: "https://github.com/[github-id]/[project-repo]"
+      dates: "[Start Date] -- [End Date]"
+      bullets:
+        - "[What the project is and the problem it solves]."
+        - "[Core technical implementation, tooling, or integration details]."
+
+certifications:
+  link:
+    label: "View All Certifications"
+    url: "https://www.linkedin.com/in/[linkedin-id]/details/certifications/"
+  items:
+    - name: "[Certification Name]"
+      date: "[Date]"
+    - name: "[Certification Name]"
+      date: "[Date]"
+    - name: "[Certification Name]"
+      links:
+        - label: "Link"
+          url: "[credential-link]"
+      date: "[Date]"
+
+honors_and_awards:
+  link:
+    label: "View All Honors and Awards"
+    url: "https://www.linkedin.com/in/[linkedin-id]/details/honors/"
+  items:
+    - title: "[Award Name] -- [Conference / Event]"
+      date: "[Date]"
+    - title: "[Placement] -- [Track / Category] | [Overall Ranking], [Event Name]"
+      links:
+        - label: "GitHub"
+          url: "https://github.com/[github-id]/[repo]"
+      date: "[Date]"
+    - title: "[Competition / Award Name] -- [Ranking or Percentile]"
+      date: "[Date]"
+      bullets:
+        - "[Short context on issuer, scope, or team size]."
+    - title: "[Award Name] ([Issuing Organization])"
+      date: "[Date]"
+      bullets:
+        - "[Short context on what won and scale of competition]."
+
+publications:
+  - authors: "[Author Surname], [Initials]., [Author Surname], [Initials]., & [Author Surname], [Initials]. ([Year])."
+    title: "[Paper / Preprint Title]"
+    venue: "[Preprint ID / Conference / Journal]."
+    links:
+      - label: "Paper"
+        url: "[paper-link]"
+      - label: "GitHub"
+        url: "https://github.com/[github-id]/[paper-repo]"
+  - authors: "[Author Surname], [Initials]., with [Co-author Name], [Co-author Name], and [Co-author Name] ([Year])."
+    title: "[Manuscript Title]"
+    venue: "Submitted for review to [Conference / Journal Name] ([Year])."
+    links:
+      - label: "GitHub"
+        url: "https://github.com/[github-id]/[paper-repo]"
+
+volunteer:
+  link:
+    label: "View All Volunteer"
+    url: "https://www.linkedin.com/in/[linkedin-id]/details/volunteering-experiences/"
+  items:
+    - role: "[Role / Position]"
+      organization: "[Organization / Collaboration Name] ([Remote / Location])"
+      dates: "[Start Date] -- Present"
+      bullets:
+        - "[Contribution, responsibility, or research/engineering focus]."
+        - "[Technical implementation, evaluation, or deliverable]."
+        - "[Shared tooling, methodology, or measurable outcome]."
+    - role: "[Role / Position]"
+      organization: "[Organization Name]"
+      links:
+        - label: "Link"
+          url: "[organization-link]"
+      dates: "[Start Date] -- [End Date]"
+      bullets:
+        - "[Contribution, responsibility, or focus area]."
+        - "[Impact, technical or community outcome, or scope]."
+
+referees:
+  - name: "[Referee Name]"
+    lines:
+      - "[Title / Role], [Department],"
+      - "[University / Organization, Location]."
+    email: "[email@example.com]"
+    telephone: "[Telephone Number]"
+    mobile: "[Mobile Number]"
+  - name: "[Referee Name]"
+    lines:
+      - "[Title / Position] @ [Organization]"
+    email: "[email@example.com]"
+    mobile: "[Mobile Number]"

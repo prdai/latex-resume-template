@@ -1,2 +1,25 @@
-
 /.history
+
+# Personal resume files (keep resume.example.yaml tracked)
+resume.yaml
+resume.*.yaml
+resume-*.yaml
+!resume.example.yaml
+resume.tex
+resume.*.tex
+resume-*.tex
+resume.pdf
+resume.*.pdf
+resume-*.pdf
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Python artifacts
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,165 @@
+<%- macro render_links(links, sep=' \\textbar\\ ') -%>
+<%- for link in links -%>
+\href{<< link.url | url >>}{<< link.label | tex >>}<%- if not loop.last -%><< sep >><%- endif -%>
+<%- endfor -%>
+<%- endmacro -%>
+<%- macro section_heading(title, link) -%>
+<%- if link -%>
+\section*{<< title | tex >> \hfill \footnotesize \href{<< link.url | url >>}{<< link.label | tex >>}}
+<%- else -%>
+\section*{<< title | tex >>}
+<%- endif -%>
+<%- endmacro -%>
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.75in,top=0.6in,right=0.75in,bottom=0.6in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{hanging}
+
+% Set fonts
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+
+% Define colors
+\definecolor{darkgray}{RGB}{64,64,64}
+\definecolor{lightgray}{RGB}{192,192,192}
+
+% Define section formatting
+\titleformat{\section}
+{\color{darkgray}\normalfont\Large\bfseries}
+{}{0em}{}[\titlerule]
+
+% Define subsection formatting
+\titleformat{\subsection}
+{\color{darkgray}\normalfont\large\bfseries}
+{}{0em}{}
+
+% Remove indentation / page number
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+% Optional custom bar command
+\newcommand{\custombar}[1]{%
+  \textcolor{black!30}{\rule{#1\textwidth}{8pt}}%
+}
+
+\begin{document}
+
+% Header
+\begin{center}
+{\LARGE \textbf{<< header.name | tex >>}}<% if header.links %> \\
+<% for item in header.links -%>
+<% if item.url %>\href{<< item.url | url >>}{<< item.label | tex >>}<% else %><< item.label | tex >><% endif %><% if not loop.last %> $\vert$<% endif %>
+<% endfor -%>
+<% endif -%>
+\end{center}
+<% for section in sections %>
+<< section_heading(section.title, section.link) >>
+<% if section.kind == 'experience' %>
+<% for item in section.entries -%>
+<% if not loop.first %>
+\smallskip
+<% endif -%>
+\textbf{<< item.role | tex >><% if item.company %>, << item.company | tex >><% endif %>}<% if item.dates %> \hfill << item.dates | tex >><% endif %><% if item.bullets %> \\<% endif %>
+<% for bullet in item.bullets -%>
+- << bullet | tex >><% if not loop.last %> \\<% endif %>
+<% endfor -%>
+<% endfor -%>
+<% elif section.kind == 'education' %>
+<% for item in section.entries -%>
+<% if not loop.first %>
+\smallskip
+<% endif -%>
+\textbf{<< item.institution | tex >>}<% if item.affiliation %> (<< item.affiliation | tex >>)<% endif %><% if not item.degree and item.dates %> \hfill << item.dates | tex >><% endif %><% if item.degree or item.details %> \\<% endif %>
+<% if item.degree -%>
+<< item.degree | tex_line >><% if item.honors %> -- << item.honors | tex >><% endif %><% if item.dates %> \hfill << item.dates | tex_brace >><% endif %><% if item.details %> \\<% endif %>
+<% endif -%>
+<% for detail in item.details -%>
+\textbullet\ << detail.text | tex >><% if detail.dates %> \hfill << detail.dates | tex_brace >><% endif %><% if not loop.last %> \\<% endif %>
+<% endfor -%>
+<% endfor -%>
+<% elif section.kind == 'projects' %>
+<% for item in section.entries -%>
+<% if not loop.first %>
+\smallskip
+<% endif -%>
+\textbf{<< item.name | tex >>}
+<% if item.links -%>
+<< render_links(item.links, '\n\\textbar\\\n') >>
+<% endif -%>
+<% if item.dates %>\hfill << item.dates | tex >><% endif %><% if item.bullets %> \\<% endif %>
+<% for bullet in item.bullets -%>
+- << bullet | tex >><% if not loop.last %> \\<% endif %>
+<% endfor -%>
+<% endfor -%>
+<% elif section.kind == 'certifications' %>
+<% for item in section.entries -%>
+\textbf{<< item.name | tex >>}<% if item.links %> << render_links(item.links) >><% endif %><% if item.date %> \hfill << item.date | tex >><% endif %><% if not loop.last %> \\<% endif %>
+<% endfor -%>
+<% elif section.kind == 'honors_and_awards' %>
+<% for item in section.entries -%>
+<% if not loop.first and loop.previtem.bullets %>
+\smallskip
+<% endif -%>
+\textbf{<< item.title | tex >>}<% if item.links %> << render_links(item.links) >><% endif %><% if item.date %> \hfill << item.date | tex >><% endif %><% if item.bullets or (not loop.last) %> \\<% endif %>
+<% for bullet in item.bullets -%>
+- << bullet | tex >><% if not loop.last %> \\<% endif %>
+<% endfor -%>
+<% endfor -%>
+<% elif section.kind == 'publications' %>
+<% for item in section.entries -%>
+<% if not loop.first %>
+\medskip
+
+<% endif -%>
+\hangpara{1em}{1}
+<< item.authors | tex >>
+\textit{<< item.title | tex >>}<% if not item.title.endswith(('.', '?', '!')) %>.<% endif %><% if item.venue or item.links %> \\<% endif %>
+<% if item.venue -%>
+<< item.venue | tex_line >>
+<% endif -%>
+<% if item.links -%>
+<< render_links(item.links, '\n\\textbar\\\n') >>
+<% endif -%>
+<% endfor -%>
+<% elif section.kind == 'volunteer' %>
+<% for item in section.entries -%>
+<% if not loop.first %>
+\smallskip
+<% endif -%>
+\textbf{<< item.role | tex >>}<% if item.links %> << render_links(item.links) >><% endif %><% if item.dates %> \hfill << item.dates | tex >><% endif %><% if item.organization or item.bullets %> \\<% endif %>
+<% if item.organization -%>
+\textit{<< item.organization | tex >>}<% if item.bullets %> \\<% endif %>
+<% endif -%>
+<% for bullet in item.bullets -%>
+- << bullet | tex >><% if not loop.last %> \\<% endif %>
+<% endfor -%>
+<% endfor -%>
+<% elif section.kind == 'referees' %>
+<% for pair in section.entries | batch(2) -%>
+<% if not loop.first %>
+\medskip
+
+<% endif -%>
+\noindent
+<% for ref in pair -%>
+<% if not loop.first -%>
+\hfill
+<% endif -%>
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{<< ref.name | tex >>}<% if ref.lines %> \\[2pt]<% elif ref.contacts %> \\[4pt]<% endif %>
+<% for line in ref.lines -%>
+<< line | tex_line >><% if not loop.last %> \\<% elif ref.contacts %> \\[4pt]<% endif %>
+<% endfor -%>
+<% for contact in ref.contacts -%>
+<< contact.label | tex >>: <% if contact.url %>\href{<< contact.url | url >>}{<< contact.value | tex >>}<% else %><< contact.value | tex >><% endif %><% if not loop.last %> \\<% endif %>
+<% endfor -%>
+\end{minipage}
+<% endfor -%>
+<% endfor -%>
+<% endif -%>
+<% endfor %>
+\end{document}
